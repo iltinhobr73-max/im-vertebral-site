@@ -47,10 +47,16 @@ img[hidden]{display:none}
 .brand strong{font-size:.88rem}
 .brand small{font-size:.69rem;margin-top:.2rem}
 .menu{position:relative}
-.menu summary{cursor:pointer;padding:.65rem;font-weight:700}
-.nav-mobile{position:absolute;right:0;top:100%;width:min(16rem,82vw);background:var(--white);box-shadow:var(--shadow);padding:1rem;border:1px solid var(--line);border-radius:.75rem}
+.menu summary{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;cursor:pointer;padding:.4rem .75rem;font-weight:700;font-size:.9rem;list-style:none;border:1px solid var(--line);border-radius:.65rem;background:var(--white)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:1.15rem;height:1.15rem}
+.menu .close-icon,.menu[open] .open-icon{display:none}
+.menu[open] .close-icon{display:block}
+.nav-mobile{position:absolute;right:0;top:calc(100% + .55rem);width:min(17rem,calc(100vw - 2.5rem));max-height:calc(100dvh - 6rem);overflow:auto;background:var(--white);box-shadow:0 12px 36px #15141426;padding:.5rem .75rem .75rem;border:1px solid var(--line);border-radius:.85rem}
 nav a{display:block;padding:.45rem 0}
-nav a.button{margin-top:.55rem}
+.nav-mobile a:not(.button){display:flex;align-items:center;min-height:2.75rem;padding:.35rem .45rem;text-decoration:none;border-radius:.4rem}
+.nav-mobile a:not(.button):hover{background:var(--paper)}
+.nav-mobile a.button{display:flex;margin-top:.4rem}
 .nav-wide,.header-cta{display:none}
 .hero{padding-block:clamp(2.5rem,6vw,5rem)}
 .hero .split{gap:clamp(1.8rem,6vw,6rem)}
@@ -95,7 +101,8 @@ textarea{min-height:6rem;resize:vertical}
 .footer{padding:2.5rem 0 5.5rem}
 .footer .split{gap:1.5rem}
 .footer-links{display:flex;gap:1rem;flex-wrap:wrap}
-.float{position:fixed;z-index:4;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));box-shadow:0 6px 24px #0004}
+.float{position:fixed;z-index:4;right:calc(.85rem + env(safe-area-inset-right));bottom:calc(.85rem + env(safe-area-inset-bottom));width:3.25rem;height:3.25rem;padding:0;border-radius:50%;box-shadow:0 5px 18px #0004}
+.float svg{width:1.65rem;height:1.65rem;flex:none}
 .reveal{animation:enter .55s ease both}
 @keyframes enter{from{opacity:.55;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(min-width:38rem){
@@ -109,9 +116,9 @@ textarea{min-height:6rem;resize:vertical}
 .grid.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
 .grid.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
-.header-cta{display:inline-flex}
 }
 @media(min-width:67rem){
+.header-cta{display:inline-flex}
 .menu{display:none}
 .nav-wide{display:flex;align-items:center;gap:1.15rem}
 .nav-wide a{text-decoration:none;font-size:.91rem;font-weight:600}
@@ -131,7 +138,11 @@ textarea{min-height:6rem;resize:vertical}
     </nav>
     <a class="button header-cta" href="https://wa.me/5588982202993?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o">Agendar pelo WhatsApp</a>
     <details class="menu">
-      <summary>Menu</summary>
+      <summary>
+        <svg class="open-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="close-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        Menu
+      </summary>
       <nav class="nav-mobile" aria-label="Menu em telas menores">
         <a href="#inicio">Início</a><a href="#especialidades">Especialidades</a><a href="#sobre">Sobre</a><a href="#depoimentos">Depoimentos</a><a href="#contato">Contato</a>
         <a class="button" href="https://wa.me/5588982202993?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o">Agendar pelo WhatsApp</a>
@@ -278,11 +289,19 @@ textarea{min-height:6rem;resize:vertical}
     </div>
   </div>
 </footer>
-<a class="button float" aria-label="Agendar uma avaliação pelo WhatsApp" href="https://wa.me/5588982202993?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o">WhatsApp <span aria-hidden="true">&nbsp;↗</span></a>
+<a class="button float" aria-label="Agendar uma avaliação pelo WhatsApp" href="https://wa.me/5588982202993?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.7a9 9 0 0 1-9 9 9 9 0 0 1-4.2-1L3 21l1.3-4.6A9 9 0 1 1 21 11.7Z"/>
+    <path d="M8.2 7.9c.4-.4.9-.3 1.1.2l.8 1.7c.2.4-.2.8-.6 1.2.6 1.3 1.7 2.4 3.2 3 .4-.5.8-1 1.2-.8l1.8.9c.5.3.4.8 0 1.2-.7.7-1.6.7-2.5.5-2.5-.7-4.9-3-5.5-5.5-.2-.9-.1-1.8.5-2.4Z" fill="currentColor" stroke="none"/>
+  </svg>
+</a>
 <script>
 const menu = document.querySelector('.menu');
 menu.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => { menu.open = false; });
+});
+document.addEventListener('click', event => {
+  if (menu.open && !menu.contains(event.target)) menu.open = false;
 });
 menu.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.open) {
