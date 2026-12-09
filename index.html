@@ -46,14 +46,17 @@ img[hidden]{display:none}
 .brand strong,.brand small{display:block}
 .brand strong{font-size:.88rem}
 .brand small{font-size:.69rem;margin-top:.2rem}
-.menu{position:relative}
-.menu summary{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;cursor:pointer;padding:.4rem .75rem;font-weight:700;font-size:.9rem;list-style:none;border:1px solid var(--line);border-radius:.65rem;background:var(--white)}
+.menu{position:relative;margin-inline-end:-.55rem}
+.menu summary{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;cursor:pointer;padding:.4rem .75rem;font-weight:700;font-size:.9rem;list-style:none;border:0;border-radius:.65rem;background:transparent}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary svg{width:1.15rem;height:1.15rem}
 .menu .close-icon,.menu[open] .open-icon{display:none}
 .menu[open] .close-icon{display:block}
 .nav-mobile{position:absolute;right:0;top:calc(100% + .55rem);width:min(17rem,calc(100vw - 2.5rem));max-height:calc(100dvh - 6rem);overflow:auto;background:var(--white);box-shadow:0 12px 36px #15141426;padding:.5rem .75rem .75rem;border:1px solid var(--line);border-radius:.85rem}
 nav a{display:block;padding:.45rem 0}
+.menu:not([open]) .nav-mobile{display:none}
+.menu[open] .nav-mobile{animation:menu-drop .2s ease-out both}
+@keyframes menu-drop{from{opacity:0;transform:translateY(-.55rem)}to{opacity:1;transform:translateY(0)}}
 .nav-mobile a:not(.button){display:flex;align-items:center;min-height:2.75rem;padding:.35rem .45rem;text-decoration:none;border-radius:.4rem}
 .nav-mobile a:not(.button):hover{background:var(--paper)}
 .nav-mobile a.button{display:flex;margin-top:.4rem}
@@ -124,7 +127,7 @@ textarea{min-height:6rem;resize:vertical}
 .nav-wide a{text-decoration:none;font-size:.91rem;font-weight:600}
 .nav-wide a:hover{text-decoration:underline}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.menu[open] .nav-mobile{animation:none}}
 </style>
 </head>
 <body>
